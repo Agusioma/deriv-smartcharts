@@ -1,4 +1,5 @@
 const webpack = require('webpack');
+const fs = require('fs');
 const path = require('path');
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -13,6 +14,21 @@ const production = process.env.NODE_ENV === 'production';
 const isApp = process.env.BUILD_MODE === 'app';
 const BUILD_MODE = isApp ? process.env.BUILD_MODE : 'lib';
 const appEntryFile = isApp && process.env.APP_ENTRY ? process.env.APP_ENTRY : 'index';
+
+// quill-ui's package.json "exports" map does not expose its stylesheet to `import`
+// (and its filename has changed between versions: style.css vs quill-ui.css).
+// An alias to an absolute path bypasses the exports check, so we point it at
+// whichever file the installed version actually ships.
+const quillAssetsDir = path.resolve(__dirname, 'node_modules/@deriv-com/quill-ui/dist/assets');
+const quillCss = ['quill-ui.css', 'style.css']
+    .map(file => path.join(quillAssetsDir, file))
+    .find(file => fs.existsSync(file));
+
+// ⬇️ add the check here
+if (isApp && !quillCss) {
+    const found = fs.existsSync(quillAssetsDir) ? fs.readdirSync(quillAssetsDir).join(', ') : '(dir missing)';
+    throw new Error(`quill-ui stylesheet not found in ${quillAssetsDir}. Contents: ${found}`);
+}
 
 const output = {
     path: path.resolve(__dirname, 'dist'),
@@ -36,6 +52,7 @@ const config = {
             '@deriv-com/smartcharts': path.resolve(__dirname, 'src/'),
             src: path.resolve(__dirname, 'src'),
             chart: path.resolve(__dirname, 'chart_app/build/web'),
+            ...(quillCss && { '@deriv-com/quill-ui/dist/assets/quill-ui.css': quillCss }),
         },
         extensions: ['.ts', '.tsx', '.js'],
     },
