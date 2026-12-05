@@ -36,10 +36,6 @@ const config = {
             '@deriv-com/smartcharts': path.resolve(__dirname, 'src/'),
             src: path.resolve(__dirname, 'src'),
             chart: path.resolve(__dirname, 'chart_app/build/web'),
-            '@deriv-com/quill-ui/dist/assets/quill-ui.css': path.resolve(
-                __dirname,
-                'node_modules/@deriv-com/quill-ui/dist/assets/style.css'
-            ),
         },
         extensions: ['.ts', '.tsx', '.js'],
     },
