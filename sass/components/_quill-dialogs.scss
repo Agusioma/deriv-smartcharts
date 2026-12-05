@@ -60,7 +60,7 @@
 .sc-quill-dialog {
     &__heading {
         color: var(--component-textIcon-normal-default);
-        font-family: var(--core-fontFamily-inter, inherit);
+        font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
         font-weight: 800;
         margin: 0;
 
@@ -738,7 +738,7 @@
     }
     &__title {
         color: var(--component-textIcon-normal-prominent);
-        font-family: var(--core-fontFamily-inter, inherit);
+        font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
         font-size: 24px;
         font-weight: 800;
         line-height: 32px;
@@ -906,7 +906,7 @@
         block-size: 24px;
         color: var(--semantic-color-slate-solid-textIcon-normal-highest);
         cursor: pointer;
-        font-family: var(--core-fontFamily-inter, inherit);
+        font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
         font-size: 12px;
         font-weight: 800;
         line-height: 12px;
@@ -966,7 +966,7 @@
     }
     &__title {
         color: var(--component-textIcon-normal-prominent);
-        font-family: var(--core-fontFamily-inter, inherit);
+        font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
         font-size: 24px;
         font-weight: 800;
         line-height: 32px;
@@ -1065,7 +1065,7 @@
 
         &__title {
             color: var(--semantic-color-slate-solid-textIcon-normal-highest);
-            font-family: var(--core-fontFamily-inter, inherit);
+            font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
             font-size: 20px;
             font-weight: 800;
             line-height: 1.4;
@@ -1215,7 +1215,7 @@
         }
         .quill-input {
             color: var(--semantic-color-slate-solid-textIcon-normal-highest);
-            font-family: inherit;
+            font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
             font-size: 14px;
             line-height: 1.5;
 
@@ -1240,7 +1240,7 @@
     }
     &__title {
         color: var(--semantic-color-slate-solid-textIcon-normal-highest);
-        font-family: var(--core-fontFamily-inter, inherit);
+        font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
         font-size: 20px;
         font-weight: 800;
         line-height: 1.4;
@@ -1507,7 +1507,7 @@
         cursor: pointer;
         display: flex;
         flex: 1 0 0;
-        font-family: inherit;
+        font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
         font-size: 16px;
         font-weight: 600;
         justify-content: center;
@@ -1640,7 +1640,7 @@
             border-radius: 8px;
             color: var(--semantic-color-slate-solid-textIcon-normal-highest);
             cursor: pointer;
-            font-family: inherit;
+            font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
             font-size: 14px;
             line-height: 1.5;
             padding: 8px 12px;
@@ -1778,7 +1778,7 @@
             border: 1px solid var(--semantic-color-monochrome-border-normal-high);
             border-radius: 8px;
             color: var(--semantic-color-slate-solid-textIcon-normal-highest);
-            font-family: inherit;
+            font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
             font-size: 16px;
             inline-size: 80px;
             padding-inline: 12px;
@@ -1830,6 +1830,162 @@
     }
 }
 
+/* Indicators (mobile) -------------------------------------------------------
+ *
+ * On the sheet the left sidebar becomes a swipeable tab strip under the title, with the
+ * search bar and list below it, and the close button moves up to the title row. Scoped to
+ * `.smartcharts-mobile` (the portal root), so the desktop modal is untouched.
+ *
+ * Quill's own `.action-sheet--content` already supplies the 16px inset, so the horizontal
+ * padding the desktop layout adds is zeroed here. Rows keep their 16px inline padding on
+ * purpose: the unavailable-row tooltip arrow (see the end of this file) is offset from the
+ * row's leading edge by that padding + icon + gap.
+ */
+.smartcharts-mobile {
+    .sc-indicators-dialog {
+        /* A definite height, so the percentage heights below resolve and switching tabs
+           never resizes the sheet. Only the sheet carries `sc-quill-sheet`. */
+        &.sc-quill-sheet {
+            block-size: 70vh;
+            max-block-size: 70vh;
+            overflow: hidden;
+        }
+        &__content {
+            flex-direction: column;
+            gap: 12px;
+            min-block-size: 0;
+            /* Anchors the close button, which is lifted onto the title row below. */
+            position: relative;
+        }
+
+        /* Tabs ------------------------------------------------------------- */
+
+        &__nav {
+            block-size: auto;
+            border-inline-end: 0;
+            flex: 0 0 auto;
+            gap: 8px;
+            inline-size: 100%;
+            padding-inline-start: 0;
+        }
+        &__nav__title {
+            align-items: center;
+            display: flex;
+            min-block-size: 32px;
+            padding-inline-end: 40px; /* clear of the close button */
+            padding-inline-start: 0;
+        }
+        &__nav__group {
+            border-block-end: 1px solid var(--semantic-color-monochrome-border-normal-mid);
+            flex-direction: row;
+            gap: 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+        &__nav__list {
+            flex-direction: row;
+            flex-shrink: 0;
+            inline-size: auto;
+        }
+        &__nav__divider {
+            align-self: center;
+            block-size: 20px;
+            flex-shrink: 0;
+            inline-size: 1px;
+            margin-inline: 4px;
+        }
+        &__nav__item {
+            block-size: 40px;
+            flex-shrink: 0;
+            font-size: 14px;
+            inline-size: auto;
+            padding: 0 12px;
+            white-space: nowrap;
+
+            >span {
+                flex: 0 0 auto;
+                overflow: visible;
+            }
+        }
+
+        /* The coral side marker becomes an underline sitting on the strip's border. */
+        &__nav__item__bar {
+            block-size: 3px;
+            border-radius: 999px 999px 0 0;
+            inline-size: auto;
+            inset-block-end: 0;
+            inset-block-start: auto;
+            inset-inline-end: 12px;
+            inset-inline-start: 12px;
+        }
+
+        /* Pane ------------------------------------------------------------- */
+
+        &__pane {
+            block-size: auto;
+            flex: 1 1 0;
+            gap: 12px;
+            padding-inline: 0;
+        }
+        &__header {
+            padding-inline: 0;
+        }
+
+        /* Close lifts to the title row, top right. It is always the header's last child, so
+           the settings page's back arrow (the first) stays where it is. With the X out of
+           the flow the search is the header's only child and spans the full width. */
+        &__header > &__icon-btn:last-child {
+            inset-block-start: 0;
+            inset-inline-end: 0;
+            position: absolute;
+        }
+        &__title {
+            padding-inline: 0;
+        }
+
+        /* Lists ------------------------------------------------------------ */
+
+        &__list {
+            overscroll-behavior: contain;
+            padding-inline: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+        &__row {
+            padding: 12px 16px;
+        }
+
+        /* "Relative Strength Index (RSI)" does not fit one line on a narrow phone, so the
+           label wraps instead of truncating. */
+        &__row__label {
+            overflow: visible;
+            text-overflow: clip;
+            white-space: normal;
+        }
+        &__guide {
+            overscroll-behavior: contain;
+            padding-inline: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Indicator settings ----------------------------------------------- */
+
+        &__settings__scroll {
+            overscroll-behavior: contain;
+            padding-inline: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+        &__settings__actions {
+            padding-inline: 0;
+        }
+    }
+}
+
 /* Confirmation dialog ------------------------------------------------------- */
 
 .smartcharts-quill-portal .quill-modal__container.sc-confirm-dialog {
@@ -1848,7 +2004,7 @@
     }
     &__title {
         color: var(--semantic-color-slate-solid-textIcon-normal-highest);
-        font-family: var(--core-fontFamily-inter, inherit);
+        font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
         font-size: 18px;
         font-weight: 700;
         line-height: 1.5;
@@ -1872,7 +2028,7 @@
         cursor: pointer;
         display: flex;
         flex: 1 0 0;
-        font-family: inherit;
+        font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
         font-size: 16px;
         font-weight: 600;
         justify-content: center;

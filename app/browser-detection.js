@@ -135,11 +135,11 @@ function browserDetect(rootEleId, SupportedBrowsers) {
         cqNotSupported.appendChild(cqIconNotSupported);
         const cqH1 = document.createElement('h1');
         cqH1.innerHTML = 'YOUR BROWSER IS NOT SUPPORTED';
-        cqH1.style.cssText = 'font-family:"Roboto";font-size:24px;font-weight:bold;text-transform:uppercase;';
+        cqH1.style.cssText =  'font-family:"Space Grotesk";font-size:24px;font-weight:bold;text-transform:uppercase;';
         cqNotSupported.appendChild(cqH1);
         const cqP = document.createElement('p');
         cqP.innerHTML = 'Please update your browser for the best trading experience.';
-        cqP.style.cssText = 'font-family:"Roboto";font-size:20px;font-weight:normal;';
+        cqP.style.cssText =  'font-family:"Space Grotesk";font-size:20px;font-weight:normal;';
         cqNotSupported.appendChild(cqP);
         const cqA = document.createElement('a');
         cqA.href = 'http://outdatedbrowser.com/';

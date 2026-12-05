@@ -85,7 +85,7 @@ $border-radius: 4px;
 
 @mixin calendar-angle-toggle($symbol-angle) {
     content: $symbol-angle;
-    font-family: system-ui;
+    font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
     font-size: xx-large;
     font-weight: 200;
 }

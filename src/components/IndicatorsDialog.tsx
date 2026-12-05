@@ -43,18 +43,29 @@ type TNavItemProps = {
     onSelect: () => void;
 };
 
-const NavItem = ({ label, selected, onSelect }: TNavItemProps) => (
-    <button
-        type='button'
-        className={classNames('sc-indicators-dialog__nav__item', {
-            'sc-indicators-dialog__nav__item--selected': selected,
-        })}
-        onClick={onSelect}
-    >
-        <span>{label}</span>
-        {selected && <span className='sc-indicators-dialog__nav__item__bar' />}
-    </button>
-);
+const NavItem = ({ label, selected, onSelect }: TNavItemProps) => {
+    const ref = React.useRef<HTMLButtonElement>(null);
+
+    // On mobile the nav is a horizontally swiping tab strip, so keep the selected tab in view.
+    // Optional call: jsdom does not implement scrollIntoView.
+    React.useEffect(() => {
+        if (selected) ref.current?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
+    }, [selected]);
+
+    return (
+        <button
+            ref={ref}
+            type='button'
+            className={classNames('sc-indicators-dialog__nav__item', {
+                'sc-indicators-dialog__nav__item--selected': selected,
+            })}
+            onClick={onSelect}
+        >
+            <span>{label}</span>
+            {selected && <span className='sc-indicators-dialog__nav__item__bar' />}
+        </button>
+    );
+};
 
 const IndicatorsDialogBody = observer(({ searchInputClassName }: { searchInputClassName?: string }) => {
     const { studies, timeperiod } = useStores();
@@ -388,6 +399,8 @@ const IndicatorsDialogBody = observer(({ searchInputClassName }: { searchInputCl
                             />
                         </div>
                     )}
+                    {/* Keep this the last child of the header: on mobile the stylesheet lifts it
+                        up to the title row by `:last-child`. */}
                     <button
                         type='button'
                         className='sc-indicators-dialog__icon-btn'

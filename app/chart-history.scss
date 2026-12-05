@@ -22,7 +22,7 @@
         }
 
         > strong {
-            font-family: 'IBM Plex Sans';
+            font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
             font-size: 1.4em;
             font-weight: normal;
             font-style: normal;
@@ -43,7 +43,7 @@
 
         .datepicker-display-wrapper .datepicker-display {
             max-width: 9.4rem;
-            font-family: $base-font;
+            font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
             font-weight: normal;
 
             &:focus-visible {

@@ -1,8 +1,9 @@
 {
-    "name": "@deriv-com/smartcharts-champion",
-    "version": "0.0.0-semantic",
+    "name": "@terrenceaa/smartcharts-champion", 
+    "version": "1.0.1-dtx.trades",
     "main": "dist/smartcharts.js",
     "sideEffects": [
+        
         "*.css",
         "*.scss",
         "*.svg",

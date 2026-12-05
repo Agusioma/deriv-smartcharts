@@ -16,7 +16,7 @@ body {
 .chartContainer {
     /* DIV that the canvas expands to. #chartContainer is only for backward compatibility with older libraries. */
     display: block;
-    font-family: $base-font;
+    font-family: 'Space Grotesk', 'Source Code Pro', monospace !important;
     font-size: 12px;
     position: relative; /* chart container must be relative for internal DOM elements to be correct */
     transition: height 0.4s ease-in-out;
