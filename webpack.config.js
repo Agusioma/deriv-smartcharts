@@ -24,7 +24,7 @@ const quillCss = ['quill-ui.css', 'style.css']
     .map(file => path.join(quillAssetsDir, file))
     .find(file => fs.existsSync(file));
 
-// ⬇️ add the check here
+// Fail fast (in seconds, with a useful message) instead of after a long build.
 if (isApp && !quillCss) {
     const found = fs.existsSync(quillAssetsDir) ? fs.readdirSync(quillAssetsDir).join(', ') : '(dir missing)';
     throw new Error(`quill-ui stylesheet not found in ${quillAssetsDir}. Contents: ${found}`);
@@ -377,6 +377,7 @@ if (isApp) {
     config.plugins.push(
         new CopyWebpackPlugin({
             patterns: [
+                { from: './index.html' },
                 { from: './sass/favicons/*.png' },
                 { from: './node_modules/@babel/polyfill/dist/polyfill.min.js', to: 'babel-polyfill.min.js' },
                 { from: './app/assets/*.svg' },
