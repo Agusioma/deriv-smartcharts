@@ -620,7 +620,7 @@ const getADXIndicatorConfig: TDefaultIndicatorConfigFn = () => ({
         {
             path: 'positiveLineStyle.color',
             title: localize('+DI'),
-            defaultValue: '#4dbc6b',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },
@@ -641,7 +641,7 @@ const getADXIndicatorConfig: TDefaultIndicatorConfigFn = () => ({
         {
             path: 'barStyle.positiveColor',
             title: localize('Positive Bar'),
-            defaultValue: '#4dbc6b',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },
@@ -699,7 +699,7 @@ const getAwesomeOscillatorIndicatorConfig: TDefaultIndicatorConfigFn = () => ({
         {
             path: 'barStyle.positiveColor',
             title: localize('Increasing Bar'),
-            defaultValue: '#4dbc6b',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },
@@ -763,7 +763,7 @@ const getGatorIndicatorConfig: TDefaultIndicatorConfigFn = () => ({
         {
             path: 'barStyle.positiveColor',
             title: localize('Increasing Bar'),
-            defaultValue: '#4dbc6b',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },
@@ -844,7 +844,7 @@ const getMACDIndicatorConfig: TDefaultIndicatorConfigFn = () => ({
         {
             path: 'barStyle.positiveColor',
             title: localize('Increasing Bar'),
-            defaultValue: '#4dbc6b',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },
@@ -1188,7 +1188,7 @@ const getAroonIndicatorConfig: TDefaultIndicatorConfigFn = () => ({
         {
             path: 'upLineStyle.color',
             title: localize('Aroon Up'),
-            defaultValue: '#4dbc6b',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },
@@ -1301,7 +1301,7 @@ const getIchimokuIndicatorConfig: TDefaultIndicatorConfigFn = () => ({
         {
             path: 'spanALineStyle.color',
             title: localize('Leading Span A'),
-            defaultValue: '#4dbc6b',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },
@@ -1727,14 +1727,14 @@ const getRainbowIndicatorConfig: TDefaultIndicatorConfigFn = () => ({
         {
             path: 'rainbowLineStyles[3].color',
             title: localize('SMA4'),
-            defaultValue: '#4dbc6b',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },
         {
             path: 'rainbowLineStyles[4].color',
             title: localize('SMA5'),
-            defaultValue: '#00822a',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },
@@ -1801,7 +1801,7 @@ const getAlligatorIndicatorConfig: TDefaultIndicatorConfigFn = () => ({
         {
             path: 'lipsLineStyle.color',
             title: localize('Lips'),
-            defaultValue: '#4dbc6b',
+            defaultValue: '#4bb4b3',
             category: 'inputs',
             type: 'colorpicker',
         },

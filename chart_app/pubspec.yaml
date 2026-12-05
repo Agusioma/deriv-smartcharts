@@ -5,15 +5,18 @@ version: 1.0.0+1
 
 environment:
     sdk: ">=3.3.3 <4.0.0"
-    flutter: "3.24.1"
+    flutter: ">=3.24.1"
+
+dependency_overrides:
+    intl: ^0.20.3
 
 dependencies:
     flutter:
         sdk: flutter
     deriv_chart:
         git:
-            url: https://github.com/deriv-com/flutter-chart.git
-            ref: 645c87e5761d6fe941203d5d0cf005a0bfb6efb8
+            url: https://github.com/Agusioma/flutter-chart.git
+            ref: 80408a3b3d191aea4889fe3e917a94be37c42e56
     web: ^1.1.1
 
 dev_dependencies:

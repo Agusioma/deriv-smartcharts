@@ -42,7 +42,7 @@
         "watch": "f () { npm run webpack -- --mode development --progress --watch --output-path $1; }; f",
         "test": "cross-env NODE_ENV=test TS_NODE_COMPILER_OPTIONS='{\"module\": \"commonjs\" }' mocha --require ts-node/register './+(src|app)/!(node_modules)/**/__tests__/*.spec.ts'",
         "coverage": "cross-env NODE_ENV=test nyc npm run test",
-        "start": "rimraf dist && cross-env BUILD_MODE='app' webpack-dev-server --mode=development --open --hot",
+        "start": "rimraf dist && cross-env BUILD_MODE='app' webpack-dev-server --mode=development --open --hot --progress",
         "gh-pages": "gh-pages --dist '.' --src '{index.html,manifest.json,sw.js,dist/**,CNAME,Dockerfile,.dockerignore,default.conf,.circleci/**}'",
         "gh-pages:folder": "f () { gh-pages --dist '.' --src '{index.html,manifest.json,sw.js,dist/**,CNAME,Dockerfile,.dockerignore,default.conf,.circleci/**}' --dest $1 ;}; f",
         "translations:extract": "deriv-extract-translations src",
