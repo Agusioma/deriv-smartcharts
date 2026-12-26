@@ -5,10 +5,7 @@ version: 1.0.0+1
 
 environment:
     sdk: ">=3.3.3 <4.0.0"
-    flutter: ">=3.24.1"
-
-dependency_overrides:
-    intl: ^0.20.3
+    flutter: "3.24.1"
 
 dependencies:
     flutter:
@@ -16,7 +13,7 @@ dependencies:
     deriv_chart:
         git:
             url: https://github.com/Agusioma/flutter-chart.git
-            ref: 80408a3b3d191aea4889fe3e917a94be37c42e56
+            ref: 0dc76e09bcd5849550dcaa76d4a1fda3136d7642
     web: ^1.1.1
 
 dev_dependencies:
@@ -30,10 +27,10 @@ dev_dependencies:
 
 flutter:
     fonts:
-        - family: IBMPlexSans
+        - family: SpaceGrotesk
           fonts:
-              - asset: fonts/IBMPlexSans-Regular.ttf
-              - asset: fonts/IBMPlexSans-Bold.ttf
+              - asset: fonts/SpaceGrotesk-Regular.ttf
+              - asset: fonts/SpaceGrotesk-Bold.ttf
                 weight: 700
         # Seven quill glyphs for the on-chart indicator labels, built from
         # @deriv/quill-icons by tool/generate_quill_icon_font.py.

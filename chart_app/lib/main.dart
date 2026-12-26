@@ -29,7 +29,7 @@ class DerivChartApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        theme: ThemeData(fontFamily: 'IBMPlexSans'),
+        theme: ThemeData(fontFamily: 'SpaceGrotesk'),
         home: const _DerivChartWebAdapter(),
         title: web.document.title,
       );
