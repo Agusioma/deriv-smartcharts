@@ -296,29 +296,6 @@ const ChartTypeDialogBody = observer(({ onChartType, onGranularity }: TChartType
     return (
         <div className='sc-chart-type-dialog__content'>
             <section className='sc-chart-type-dialog__section'>
-                <h2 className='sc-quill-dialog__heading'>{localize('Chart type')}</h2>
-                <div className='sc-chart-type-dialog__types'>
-                    {types.map(item => (
-                        <Slot
-                            key={item.id}
-                            className='sc-chart-type-dialog__tile-slot'
-                            reason={item.disabledReason}
-                            show={showTooltips && !!item.disabled}
-                        >
-                            <ChartTypeTile chartType={item} onSelect={onSelectChartType} />
-                        </Slot>
-                    ))}
-                </div>
-            </section>
-
-            {/* Shown for the Area chart only, but rendered unconditionally: the section
-                owns its own divider and animates itself in and out, so switching chart
-                type eases rather than jumps. See `AreaStyleSection`. */}
-            <AreaStyleSection />
-
-            <div className='sc-quill-dialog__divider' />
-
-            <section className='sc-chart-type-dialog__section'>
                 <h2 className='sc-quill-dialog__heading'>{localize('Time interval')}</h2>
                 <div className='sc-chart-type-dialog__intervals'>
                     {chunk(intervals, INTERVALS_PER_ROW).map(row => (
@@ -353,6 +330,29 @@ const ChartTypeDialogBody = observer(({ onChartType, onGranularity }: TChartType
                     ))}
                 </div>
             </section>
+
+            <div className='sc-quill-dialog__divider' />
+
+            <section className='sc-chart-type-dialog__section'>
+                <h2 className='sc-quill-dialog__heading'>{localize('Chart type')}</h2>
+                <div className='sc-chart-type-dialog__types'>
+                    {types.map(item => (
+                        <Slot
+                            key={item.id}
+                            className='sc-chart-type-dialog__tile-slot'
+                            reason={item.disabledReason}
+                            show={showTooltips && !!item.disabled}
+                        >
+                            <ChartTypeTile chartType={item} onSelect={onSelectChartType} />
+                        </Slot>
+                    ))}
+                </div>
+            </section>
+
+            {/* Shown for the Area chart only, but rendered unconditionally: the section
+                owns its own divider and animates itself in and out, so switching chart
+                type eases rather than jumps. See `AreaStyleSection`. */}
+            <AreaStyleSection />
         </div>
     );
 });

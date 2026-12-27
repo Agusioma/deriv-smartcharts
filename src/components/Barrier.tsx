@@ -18,7 +18,7 @@ const Barrier = ({ store, ...props }: TBarrierBaseProps) => {
         aboveShadeStore,
         belowShadeStore,
         betweenShadeStore,
-        backgroundColor = '#2C9AFF',
+        backgroundColor = '#4bb4b3',
         color = '#4bb4b3',
         foregroundColor = '#ffffff',
         hideBarrierLine,

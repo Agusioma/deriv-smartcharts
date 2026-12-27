@@ -54,7 +54,7 @@ export type TAreaColorOption = {
  */
 export const AREA_COLORS: readonly TAreaColorOption[] = [
     { id: 'default', label: localize('Default') },
-    { id: 'blue', label: localize('Blue'), color: '#2C9AFF' }, // --core-color-solid-blue-700
+    { id: 'blue', label: localize('Blue'), color: '#4bb4b3' }, // --core-color-solid-blue-700
     { id: 'emerald', label: localize('Green'), color: '#00C390' }, // --core-color-solid-emerald-700
     { id: 'coral', label: localize('Red'), color: '#FF444F' }, // --core-color-solid-coral-700
     { id: 'grape', label: localize('Purple'), color: '#9231D6' }, // --core-color-solid-grape-600
@@ -76,8 +76,8 @@ export const AREA_THICKNESSES: readonly TAreaThicknessOption[] = [
     { id: 'thick', label: localize('Thick'), thickness: 3 },
 ];
 
-/** Medium, not the engine's own 1px default: the redesign asks for the heavier line. */
-export const DEFAULT_AREA_THICKNESS_ID: TAreaThicknessId = 'medium';
+/** Thin, the engine's own 1px line. */
+export const DEFAULT_AREA_THICKNESS_ID: TAreaThicknessId = 'thin';
 export const DEFAULT_AREA_COLOR_ID: TAreaColorId = 'default';
 export const DEFAULT_AREA_FILL: TAreaFill = AREA_FILL.GRADIENT;
 

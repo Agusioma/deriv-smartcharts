@@ -1,6 +1,6 @@
 {
     "name": "@terrenceaa/smartcharts-champion", 
-    "version": "3.0.6-dtx.trades",
+    "version": "3.0.7-dtx.trades",
     "main": "dist/smartcharts.js",
     "sideEffects": [
         "*.css",
