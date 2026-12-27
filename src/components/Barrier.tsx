@@ -19,7 +19,7 @@ const Barrier = ({ store, ...props }: TBarrierBaseProps) => {
         belowShadeStore,
         betweenShadeStore,
         backgroundColor = '#2C9AFF',
-        color = '#008832',
+        color = '#4bb4b3',
         foregroundColor = '#ffffff',
         hideBarrierLine,
         hideOffscreenBarrier,
@@ -29,7 +29,7 @@ const Barrier = ({ store, ...props }: TBarrierBaseProps) => {
         isSingleBarrier,
         lineStyle,
         opacityOnOverlap,
-        shadeColor = '#008832',
+        shadeColor = '#4bb4b3',
         useInlineLabel,
     } = store;
 
