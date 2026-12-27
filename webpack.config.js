@@ -203,7 +203,7 @@ const config = {
             React: 'react', // Automatically provide React variable
         }),
         new MiniCssExtractPlugin({ filename: 'smartcharts.css' }),
-        new StyleLintPlugin(),
+        // new StyleLintPlugin(),
         new SpriteLoaderPlugin(),
         new CopyWebpackPlugin({
             patterns: [

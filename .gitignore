@@ -26,7 +26,6 @@ tags
 
 jsconfig.json
 
-
 CNAME
 .nyc_output
 **/*.swp
@@ -39,3 +38,6 @@ chart_app/build/**
 # Output of `npm run translations:extract` (the shared deriv-extract-translations)
 /translations/
 /crowdin/
+
+# FVM Version Cache
+.fvm/
