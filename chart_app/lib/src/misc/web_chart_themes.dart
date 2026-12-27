@@ -22,7 +22,7 @@ const double _labelFontSize = 16;
 /// this app doesn't use — read `base03Color`, so overriding it globally affects
 /// nothing else. Profit/loss and barrier-hit colouring is decided by the
 /// painters and overrides this.
-const Color _accumulatorBarrierColor = Color(0xFF2C9AFF);
+const Color _accumulatorBarrierColor = Color(0xFF4BB4B3);
 
 /// Everything about the indicator label that this app sizes differently from
 /// the library default. Mixed into both themes so the two stay in step.
